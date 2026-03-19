@@ -1,0 +1,590 @@
+/* ========== ESTILO GLOBAL ========== */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+    margin: 0;
+    padding: 20px;
+}
+
+/* ========== TÍTULOS ========== */
+h1 {
+    color: #09afa7;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #09afa7;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #09afa7;
+    text-align: left;
+    margin-bottom: 1px;
+    margin-left: 6px;
+}
+
+/* ========== FORMULÁRIO ========== */
+.formulario {
+    background-color: #dfe2e2;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    margin: 0 auto 30px auto;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    max-width: 380px;
+    box-sizing: border-box; /* Garante que padding não aumente a largura */
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+    transform: scale(1.02);
+}
+
+/* ========== TABELA ========== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #09afa7;
+    color: white;
+}
+
+tr:hover {
+    background-color: #f5f5f5;
+}
+
+/* ========== BOTÃO EXCLUIR ========== */
+.excluir {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: auto;
+    transition: all 0.3s ease;
+}
+
+.excluir:hover {
+    background-color: #c82333;
+    transform: scale(1.05);
+}
+
+/* ========== CAMPO DE BUSCA ========== */
+#buscar {
+    width: 100%;
+    padding: 10px;
+    background-color: #e2e4e2;
+    color: rgb(7, 7, 7);
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    cursor: text;
+    margin: 10px 0;
+    box-sizing: border-box;
+}
+
+#buscar:focus {
+    outline: none;
+    border-color: #09afa7;
+    box-shadow: 0 0 5px rgba(9, 175, 167, 0.5);
+}
+
+/* ========== MENU INTERATIVO ========== */
+.menu-interativo {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #09afa7 0%, #067a74 100%); /* Adaptado para suas cores */
+    border-radius: 15px;
+    margin: 20px 0 30px 0;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo base dos botões do menu */
+.btn-menu {
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid white;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    min-width: 200px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Efeito de brilho ao passar o mouse */
+.btn-menu:hover {
+    background: rgb(140, 241, 245);
+    color: #09afa7; /* Adaptado para sua cor */
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+/* Animação de "fuga" do mouse */
+.btn-menu.fugir {
+    animation: fugirDoMouse 0.2s ease forwards;
+}
+
+@keyframes fugirDoMouse {
+    0% {
+        transform: translate(0, 0);
+    }
+    100% {
+        transform: translate(var(--fuga-x, 8px), var(--fuga-y, -5px));
+    }
+}
+
+/* ========== SEÇÕES ========== */
+section {
+    padding: 20px;
+    margin: 20px 0;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ========== STATUS COLORIDOS ========== */
+.status-em-uso {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.status-disponivel {
+    color: #17a2b8;
+    font-weight: bold;
+}
+
+.status-manutencao {
+    color: #ffc107;
+    font-weight: bold;
+}
+
+/* ========== RESPONSIVIDADE ========== */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .menu-interativo {
+        gap: 15px;
+        padding: 20px;
+    }
+    
+    .btn-menu {
+        padding: 12px 20px;
+        font-size: 16px;
+        min-width: 150px;
+    }
+    
+    .formulario {
+        max-width: 100%;
+    }
+    
+    table {
+        font-size: 14px;
+    }
+    
+    th, td {
+        padding: 8px;
+    }
+}
+
+/* ========== UTILITÁRIOS ========== */
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+/* ========== MODAL / TELA CHEIA ========== */
+.tela-cheia {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    z-index: 1000;
+    overflow-y: auto;
+    padding: 40px 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.tela-cheia.active {
+    display: block;
+}
+
+.tela-cheia .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: slideUp 0.4s ease;
+}
+
+.btn-fechar {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid white;
+    color: white;
+    font-size: 32px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    z-index: 1001;
+    backdrop-filter: blur(5px);
+}
+
+.btn-fechar:hover {
+    background: white;
+    color: #764ba2;
+    transform: scale(1.1);
+}
+
+/* Overlay para escurecer o fundo */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    animation: fadeIn 0.3s ease;
+}
+
+.overlay.active {
+    display: block;
+}
+
+/* ========== ANIMAÇÕES ========== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { 
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== AJUSTES NO FORMULÁRIO ========== */
+.tela-cheia .formulario {
+    max-width: 100%;
+    margin: 0;
+    box-shadow: none;
+    padding: 0;
+    background: transparent;
+}
+
+.tela-cheia h2 {
+    color: #764ba2;
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-align: center;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 15px;
+}
+
+.tela-cheia input,
+.tela-cheia select,
+.tela-cheia button {
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+.tela-cheia button {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* Botão flutuante para voltar ao topo */
+.btn-topo {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: #09afa7;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s;
+    z-index: 998;
+}
+
+.btn-topo:hover {
+    background: #067a74;
+    transform: scale(1.1);
+}
+
+.btn-topo.show {
+    display: flex;
+}
+
+.tela-cheia #buscar {
+    width: 100%;
+    padding: 12px;
+    margin: 20px 0;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 16px;
+}
+.tela-cheia .table-container {
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+.tela-cheia table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.tela-cheia th {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 15px;
+    font-size: 14px;
+}
+
+.tela-cheia td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* ========== SISTEMA DE NOTIFICAÇÕES ========== */
+.notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 350px;
+}
+
+.notification {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    animation: slideInRight 0.3s ease forwards;
+    position: relative;
+    overflow: hidden;
+    border-left: 4px solid;
+}
+
+.notification.success {
+    border-left-color: #28a745;
+}
+
+.notification.error {
+    border-left-color: #dc3545;
+}
+
+.notification.warning {
+    border-left-color: #ffc107;
+}
+
+.notification.info {
+    border-left-color: #17a2b8;
+}
+
+.notification-icon {
+    font-size: 24px;
+    margin-right: 15px;
+    float: left;
+}
+
+.notification-content {
+    margin-left: 40px;
+}
+
+.notification-title {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.notification-message {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.notification-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #999;
+    width: auto;
+    padding: 0 5px;
+    transition: all 0.3s;
+}
+
+.notification-close:hover {
+    color: #333;
+    background: none;
+    transform: scale(1.2);
+}
+
+.notification-ok {
+    background: linear-gradient(135deg, #09afa7, #067a74);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    width: auto;
+    margin-top: 5px;
+    transition: all 0.3s;
+    box-shadow: 0 2px 10px rgba(9, 175, 167, 0.3);
+}
+
+.notification-ok:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(9, 175, 167, 0.4);
+    background: linear-gradient(135deg, #067a74, #055a55);
+}
+
+.notification-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: rgba(0, 0, 0, 0.1);
+    width: 100%;
+}
+
+.notification-progress-bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #09afa7, #067a74);
+    animation: progress 5s linear forwards;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+@keyframes progress {
+    from {
+        width: 100%;
+    }
+    to {
+        width: 0%;
+    }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .notification-container {
+        max-width: 90%;
+        left: 5%;
+        right: 5%;
+    }
+}
